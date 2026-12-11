@@ -12,22 +12,20 @@ const yol1: Row[] = [
   {op: '', label: 'Sözleşme', value: 46500},
   {op: '−', label: 'Yapılan tahsilat', value: 31770},
   {op: '=', label: 'Yapılacak tahsilat', value: 14730},
-  {op: '−', label: 'Malzeme kesintisi – Severstal', value: 8710},
-  {op: '−', label: 'ESTA malzeme harcaması', value: 380},
-  {op: '−', label: 'Ceza ve elektrik kesintileri', value: 15},
-  {op: '=', label: 'Net tahsilat', value: 5625},
+  {op: '−', label: 'Malzeme harcaması – Severstal', value: 8710},
+  {op: '−', label: 'Malzeme harcaması – ESTA', value: 380},
+  {op: '=', label: 'Net tahsilat', value: 5640},
 ];
 
 const yol2: Row[] = [
   {op: '', label: 'Sözleşme', value: 46500},
-  {op: '−', label: 'Yapılan KC (hakediş)', value: 22566},
+  {op: '−', label: 'Yapılan KC', value: 22566},
   {op: '=', label: 'Kalan KC', value: 23934},
-  {op: '−', label: 'Malzeme kesintisi – Severstal', value: 8710},
-  {op: '−', label: 'ESTA malzeme harcaması', value: 380},
+  {op: '−', label: 'Malzeme harcaması – Severstal', value: 8710},
+  {op: '−', label: 'Malzeme harcaması – ESTA', value: 380},
   {op: '−', label: 'Avans borcu', value: 10345},
-  {op: '−', label: 'Ceza ve elektrik kesintileri', value: 15},
-  {op: '+', label: 'Yapılan KC’den gelir', value: 1141},
-  {op: '=', label: 'Net tahsilat', value: 5625},
+  {op: '+', label: 'İçeride tutulan garanti kesintisi', value: 1141},
+  {op: '=', label: 'Net tahsilat', value: 5640},
 ];
 
 export const C3 = {

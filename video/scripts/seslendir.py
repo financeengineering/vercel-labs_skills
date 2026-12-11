@@ -1,6 +1,6 @@
 """cues.json -> public/ses/<sahne>-<i>.wav + src/v3/timing.json (saniye).
-Kullanım: python3 scripts/seslendir.py [espeak|piper] [piper_model.onnx]"""
-import json, subprocess, sys, wave, pathlib
+Kullanım: python3 scripts/seslendir.py [espeak|piper|edge] [piper_model.onnx | edge sesi, ör. tr-TR-AhmetNeural]"""
+import json, os, subprocess, sys, wave, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 engine = sys.argv[1] if len(sys.argv) > 1 else 'espeak'
 cues = json.loads((root / 'src/v3/cues.json').read_text())
@@ -12,6 +12,8 @@ for scene, lines in cues.items():
         raw = out / f'_{scene}-{i}.wav'; f = out / f'{scene}-{i}.wav'
         if engine == 'piper':
             subprocess.run([sys.executable, '-m', 'piper', '-m', sys.argv[2], '-f', str(raw), '--length-scale', '1.08', '--sentence-silence', '0.0'], input=text.encode(), check=True, capture_output=True)
+        elif engine == 'edge':
+            subprocess.run([sys.executable, '-m', 'edge_tts', '--voice', sys.argv[2], '--rate=-2%', *(['--proxy', os.environ['HTTPS_PROXY']] if os.environ.get('HTTPS_PROXY') else []), '--text', text, '--write-media', str(raw)], check=True, capture_output=True)
         else:
             subprocess.run(['espeak-ng', '-v', 'tr', '-s', '150', '-w', str(raw), text], check=True)
         # sessizlik kırp + ses seviyesi normalize, 48 kHz stereo

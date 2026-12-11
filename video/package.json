@@ -10,7 +10,8 @@
     "still": "remotion still TestKlip out/kare.png --frame=90",
     "typecheck": "tsc --noEmit",
     "render:v2": "remotion render AnimasyonluVideo out/animasyonlu.mp4",
-    "seslendir": "python3 scripts/seslendir.py piper /opt/piper-voices/tr_TR-dfki-medium.onnx",
+    "seslendir": "python3 scripts/seslendir.py edge tr-TR-AhmetNeural",
+    "seslendir:piper": "python3 scripts/seslendir.py piper /opt/piper-voices/tr_TR-dfki-medium.onnx",
     "render:kar": "remotion render KarHesabi out/kar-hesabi.mp4"
   },
   "dependencies": {

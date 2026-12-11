@@ -11,8 +11,8 @@ const L = 130;
 const W = 1000;
 const TOP = 268;
 const RH = 70;
-const BAR_X = 1230;
-const BAR_W = 560;
+const BAR_X = 1280;
+const BAR_W = 520;
 const MAX = 46500;
 
 /**
