@@ -1,45 +1,49 @@
 {
   "intro": [
-    "Bu videoda projenin kârını birlikte hesaplayalım.",
-    "Hesabı iki ayrı yoldan yapacağız. Biri tahsilattan, diğeri hakedişten gidiyor; ama ikisi de aynı yere çıkıyor.",
-    "Ekrandaki rakamlar milyon ruble."
+    "Bu sunumda 110 Severstal projesinin bütçe özetini ve kâr hesabını sunuyoruz.",
+    "Net tahsilat iki ayrı yöntemle hesaplanmıştır: tahsilata göre ve hakedişe göre. Her iki yöntem de aynı sonucu vermektedir.",
+    "Tutarlar milyon ruble olarak gösterilmektedir."
   ],
   "yol1": [
-    "İlk yol tahsilattan gidiyor.",
-    "Sözleşmemiz kırk altı buçuk milyar.",
-    "Bunun otuz bir milyar yedi yüz yetmiş milyonunu zaten tahsil ettik.",
-    "Yani tahsil edilecek on dört milyar yedi yüz otuz milyon kaldı.",
-    "Buradan önce Severstal'in malzeme harcamasını düşüyoruz: sekiz milyar yedi yüz on milyon.",
-    "Sonra kendi malzeme harcamamızı: üç yüz seksen milyon.",
-    "Elimize net beş milyar altı yüz kırk milyon kalıyor."
+    "Birinci yöntem: tahsilata göre.",
+    "Sözleşme bedeli kırk altı milyar beş yüz milyon rubledir.",
+    "Bugüne kadar otuz bir milyar yedi yüz yetmiş milyon tahsil edilmiştir.",
+    "Yapılacak tahsilat on dört milyar yedi yüz otuz milyondur.",
+    "Bu tutardan Severstal malzeme harcaması olan sekiz milyar yedi yüz on milyon düşülür.",
+    "Esta malzeme harcaması olan üç yüz seksen milyon da düşülür.",
+    "Net tahsilat beş milyar altı yüz kırk milyondur."
   ],
   "yol2": [
-    "Şimdi aynı hesabı hakedişten yapalım.",
-    "Yine kırk altı buçuk milyarlık sözleşmeyle başlıyoruz.",
-    "Şu ana kadar yirmi iki milyar beş yüz altmış altı milyonluk hakediş kestik.",
-    "Kalan hakediş yirmi üç milyar dokuz yüz otuz dört milyon.",
-    "Severstal'in malzemesi yine düşüyor: sekiz milyar yedi yüz on.",
-    "Bizim malzeme de: üç yüz seksen.",
-    "Bu sefer avans borcumuz da var, on milyar üç yüz kırk beş milyon. Onu da düşüyoruz.",
-    "Ama müşterinin içeride tuttuğu garanti kesintisi, bir milyar yüz kırk bir milyon, bize geri dönecek. Onu ekliyoruz.",
-    "Ve sonuç yine aynı: beş milyar altı yüz kırk milyon."
+    "İkinci yöntem: hakedişe göre.",
+    "Başlangıç noktası yine kırk altı milyar beş yüz milyonluk sözleşme bedelidir.",
+    "Bugüne kadar yapılan hakediş yirmi iki milyar beş yüz altmış altı milyondur.",
+    "Kalan hakediş yirmi üç milyar dokuz yüz otuz dört milyondur.",
+    "Severstal malzeme harcaması olan sekiz milyar yedi yüz on milyon düşülür.",
+    "Esta malzeme harcaması olan üç yüz seksen milyon düşülür.",
+    "Avans borcu olan on milyar üç yüz kırk beş milyon düşülür.",
+    "İşveren tarafından içeride tutulan bir milyar yüz kırk bir milyonluk garanti kesintisi eklenir.",
+    "Net tahsilat bu yöntemde de beş milyar altı yüz kırk milyondur."
   ],
   "birlesme": [
-    "Gördüğünüz gibi, iki yol aynı noktada buluşuyor.",
-    "Neden mi? Çünkü tahsilatımız, kestiğimiz hakedişten dokuz milyar iki yüz dört milyon fazla.",
-    "Bu fazlalık da tam olarak avans borcu eksi garanti kesintisi kadar. Yani hesap birebir tutuyor."
+    "İki yöntem aynı sonuca ulaşmaktadır.",
+    "Sağlama: yapılan tahsilat ile yapılan hakediş arasındaki fark, dokuz milyar iki yüz dört milyondur.",
+    "Avans borcundan garanti kesintisi düşüldüğünde de dokuz milyar iki yüz dört milyon elde edilir.",
+    "İki tutar birebir eşittir; sağlama doğrudur."
   ],
   "ortak": [
-    "Peki bu paradan kâra nasıl geçiyoruz? Beş milyar altı yüz kırk milyonla başlıyoruz.",
-    "Önce kalan işçiliği düşüyoruz. İki milyon adam saat, saati bin dört yüz rubleden: iki milyar sekiz yüz milyon.",
-    "Sonra bir buçuk milyarlık kalan borcumuzu kapatıyoruz.",
-    "Geriye bir milyar üç yüz kırk milyon kalıyor.",
-    "Buna E-mor'daki yedi milyar altı yüz milyonluk bakiyeyi ekliyoruz,",
-    "bir de sekiz yüz altmış milyon amortismanı.",
-    "Ve kârımız: dokuz milyar sekiz yüz milyon ruble."
+    "Net tahsilattan kâra geçişte başlangıç tutarı beş milyar altı yüz kırk milyondur.",
+    "Kalan işçilik bütçesi iki milyar sekiz yüz milyondur. Bu tutar, iki milyon adam saat ve saat başı bin dört yüz ruble üzerinden hesaplanmıştır.",
+    "Kalan borç olan bir milyar beş yüz milyon düşülür.",
+    "Kalan gelir bir milyar üç yüz kırk milyondur.",
+    "Emor bakiyesi olan yedi milyar altı yüz milyon eklenir.",
+    "Demirbaş ve ekipman malzemelerinin geri dönüşünden gelen sekiz yüz altmış milyonluk amortisman eklenir.",
+    "Kâr, dokuz milyar sekiz yüz milyon rubledir."
   ],
   "kar": [
-    "Bu da toplam otuz milyar beş yüz milyonluk işçiliğin yaklaşık yüzde otuz ikisi demek.",
-    "Kısacası: iki yol, aynı sonuç."
+    "Bu tutar, otuz milyar beş yüz milyonluk toplam işçiliğin yaklaşık yüzde otuz ikisine karşılık gelmektedir.",
+    "Her iki yöntemde de sonuç aynıdır."
+  ],
+  "ozet": [
+    "Özet tabloda her iki yöntemle hesaplanan net tahsilat ve kâr birlikte görülmektedir."
   ]
 }

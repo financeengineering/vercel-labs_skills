@@ -5,7 +5,7 @@ import {fontsLoaded} from '../fonts';
 import {C} from '../v2/kit';
 import {Ledger, Row} from './Ledger';
 import {Sweep} from './parts';
-import {Common, Converge, Intro, Outro, Profit} from './scenes';
+import {Common, Converge, Intro, Outro, Profit, Summary} from './scenes';
 import {cues} from './timing';
 
 const yol1: Row[] = [
@@ -32,13 +32,14 @@ export const C3 = {
   intro: cues('intro', 50, 14, 50),
   yol1: cues('yol1', 14, 14, 60),
   yol2: cues('yol2', 14, 14, 60),
-  birlesme: cues('birlesme', 12, 16, 80, {1: 20, 2: 10}),
+  birlesme: cues('birlesme', 12, 16, 70, {1: 24, 2: 30, 3: 30}),
   ortak: cues('ortak', 20, 16, 70),
   kar: cues('kar', 24, 20, 60),
+  ozet: cues('ozet', 110, 0, 300),
   outro: 120,
 };
 const SWEEP = 24;
-export const totalKar = C3.intro.total + C3.yol1.total + C3.yol2.total + C3.birlesme.total + C3.ortak.total + C3.kar.total + C3.outro;
+export const totalKar = C3.intro.total + C3.yol1.total + C3.yol2.total + C3.birlesme.total + C3.ortak.total + C3.kar.total + C3.ozet.total + C3.outro;
 
 const waitForFonts = () => {
   const handle = delayRender('Fontlar yükleniyor');
@@ -72,6 +73,8 @@ export const KarVideo: React.FC = () => {
         {sweep('5')}
         {seq('Kâr', C3.kar.total, <Profit c={C3.kar} />)}
         {sweep('6')}
+        {seq('Özet', C3.ozet.total, <Summary c={C3.ozet} yol1={yol1} yol2={yol2} />)}
+        {sweep('7')}
         {seq('Kapanış', C3.outro, <Outro />)}
       </TransitionSeries>
     </AbsoluteFill>

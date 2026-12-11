@@ -5,6 +5,7 @@ import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remot
 import {Atmosphere, C, ip, Kicker, SplitText, Stage, useSpring} from '../v2/kit';
 import {Fade, n0, Num, Voice, Watermark} from './parts';
 import {Cues} from './timing';
+import {Row} from './Ledger';
 
 const Shine: React.FC<{src: string; w: number; h: number; at: number}> = ({src, w, h, at}) => {
   const frame = useCurrentFrame();
@@ -65,8 +66,8 @@ export const Intro: React.FC<{c: Cues}> = ({c}) => {
         >
           <Shine src="logo-aslan.png" w={logoW} h={logoH} at={10} />
         </div>
-        <div style={{position: 'absolute', top: 280, fontSize: 120, fontWeight: 900, letterSpacing: -2}}>
-          <SplitText text="Kâr hesabı" start={c.starts[0]} stagger={2} />
+        <div style={{position: 'absolute', top: 290, fontSize: 104, fontWeight: 900, letterSpacing: -2}}>
+          <SplitText text="110 Severstal Bütçe Özeti" start={c.starts[0]} stagger={1.4} />
         </div>
         <div style={{position: 'absolute', top: 430, fontSize: 48, fontWeight: 700, color: C.gold, letterSpacing: 4}}>
           <SplitText text="İki yol, aynı sonuç" start={c.starts[1]} stagger={1.4} />
@@ -91,19 +92,49 @@ export const Intro: React.FC<{c: Cues}> = ({c}) => {
   );
 };
 
-/** İki net tahsilatın birleşmesi ve neden aynı çıktığı. */
+const Tile: React.FC<{label: string; value: number; at: number; color?: string; result?: boolean; glow?: number}> = ({label, value, at, color = C.text, result = false, glow = 0}) => {
+  const frame = useCurrentFrame();
+  const s = useSpring(at, 11);
+  return (
+    <div
+      style={{
+        width: 380,
+        height: 150,
+        borderRadius: 22,
+        padding: '18px 26px',
+        boxSizing: 'border-box',
+        backgroundColor: result ? C.bg : 'rgba(42,38,39,0.85)',
+        border: `3px solid ${result ? C.gold : 'rgba(201,168,106,0.25)'}`,
+        boxShadow: result ? `0 0 ${20 + 50 * glow}px rgba(201,168,106,${0.3 + 0.4 * glow})` : 'none',
+        scale: `${0.6 + 0.4 * s}`,
+        opacity: Math.min(1, s * 2),
+      }}
+    >
+      <div style={{fontSize: 28, fontWeight: 700, color: result ? C.gold : C.muted}}>{label}</div>
+      <Num value={ip(frame, [at, at + 24], [0, value])} style={{fontSize: 68, fontWeight: 900, color: result ? C.gold : color, lineHeight: 1.2}} />
+    </div>
+  );
+};
+
+const Op: React.FC<{text: string; at: number}> = ({text, at}) => {
+  const s = useSpring(at, 10);
+  return <div style={{width: 100, textAlign: 'center', fontSize: 64, fontWeight: 900, color: C.gold, scale: `${s}`}}>{text}</div>;
+};
+
+/** İki net tahsilatın birleşmesi ve sağlama: iki yol arasındaki fark = avans borcu − garanti kesintisi. */
 export const Converge: React.FC<{c: Cues}> = ({c}) => {
   const frame = useCurrentFrame();
-  const [s0, s1, s2] = c.starts;
+  const [s0, s1, s2, s3] = c.starts;
   const m = ip(frame, [s0 + 4, s0 + 34], [0, 1]);
   const merged = useSpring(s0 + 30, 9);
   const burst = ip(frame, [s0 + 30, s0 + 60], [0, 1]);
+  const lift = ip(frame, [s1 - 20, s1 + 6], [0, 1]);
   const card = (label: string, color: string, side: -1 | 1) => (
     <div
       style={{
         position: 'absolute',
         left: 960 - 280 + side * interpolate(m, [0, 1], [440, 0]),
-        top: 110,
+        top: 300,
         width: 560,
         height: 190,
         borderRadius: 26,
@@ -120,71 +151,146 @@ export const Converge: React.FC<{c: Cues}> = ({c}) => {
       <div style={{fontSize: 96, fontWeight: 900, color: C.text}}>5.640</div>
     </div>
   );
-
-  // Karşılaştırma barları
-  const X = 560;
-  const sc = 1000 / 31770;
-  const a = ip(frame, [s1, s1 + 30], [0, 1]);
-  const b = ip(frame, [s1 + 10, s1 + 40], [0, 1]);
-  const gap = ip(frame, [s1 + 44, s1 + 64], [0, 1]);
-  const cIn = ip(frame, [s2, s2 + 26], [0, 1]);
-  const cut = ip(frame, [s2 + 34, s2 + 60], [0, 1]);
-  const slide = ip(frame, [s2 + 66, s2 + 100], [0, 1]);
-  const ok = useSpring(s2 + 104, 9);
-  const label = (text: string, top: number, color: string, op: number) => (
-    <div style={{position: 'absolute', left: 120, width: X - 150, top, textAlign: 'right', fontSize: 36, fontWeight: 700, color, opacity: op}}>{text}</div>
+  const glow = ip(frame, [s3, s3 + 20], [0, 1]);
+  const ok = useSpring(s3 + 6, 9);
+  const row = (top: number, at: number, a: [string, number, string], b: [string, number, string], r: string) => (
+    <div style={{position: 'absolute', left: 290, top, display: 'flex', alignItems: 'center'}}>
+      <Tile label={a[0]} value={a[1]} at={at} color={a[2]} />
+      <Op text="−" at={at + 10} />
+      <Tile label={b[0]} value={b[1]} at={at + 16} color={b[2]} />
+      <Op text="=" at={at + 28} />
+      <Tile label={r} value={9204} at={at + 34} result glow={glow} />
+    </div>
   );
-  const bar = (top: number, w: number, color: string, op = 1, left = X) => <div style={{position: 'absolute', left, top, width: w, height: 64, borderRadius: 12, backgroundColor: color, opacity: op}} />;
-  const avansX = interpolate(slide, [0, 1], [X, X + 22566 * sc]);
-
   return (
     <Stage zoom={[1, 1.02]}>
       <Atmosphere intensity={0.7} />
       <Voice scene="birlesme" starts={c.starts} />
       <Watermark />
-      {card('1 · Tahsilata göre', C.steel, -1)}
-      {card('2 · Hakedişe göre', C.gold, 1)}
-      <div style={{position: 'absolute', left: 960 - 330, top: 95, width: 660, height: 220, borderRadius: 30, border: `4px solid ${C.gold}`, backgroundColor: C.bg, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', scale: `${merged}`, boxShadow: `0 0 ${70 * merged}px rgba(201,168,106,0.6)`}}>
-        <div style={{fontSize: 32, fontWeight: 800, color: C.gold, letterSpacing: 4}}>NET TAHSİLAT · İKİ YOLDA DA</div>
-        <div style={{fontSize: 120, fontWeight: 900, color: C.gold, lineHeight: 1.05}}>5.640</div>
-      </div>
-      <div style={{position: 'absolute', left: 960 - 400, top: 205 - 400, width: 800, height: 800, borderRadius: 400, border: `3px solid ${C.gold}`, scale: `${0.3 + burst}`, opacity: (1 - burst) * (frame > s0 + 30 ? 1 : 0)}} />
-
-      <Kicker text="Neden aynı?" start={s1} style={{position: 'absolute', left: 120, top: 380}} />
-      {label('Yapılan tahsilat', 470, C.steel, a)}
-      {bar(462, 31770 * sc * a, C.steel)}
-      <div style={{position: 'absolute', left: X + 31770 * sc * a + 20, top: 468, fontSize: 44, fontWeight: 900, opacity: a}}>31.770</div>
-      {label('Yapılan hakediş', 570, C.gold, b)}
-      {bar(562, 22566 * sc * b, C.gold)}
-      <div style={{position: 'absolute', left: X + 22566 * sc * b + 20, top: 568, fontSize: 44, fontWeight: 900, color: C.gold, opacity: b}}>22.566</div>
-      {/* fark */}
-      <div style={{position: 'absolute', left: X + 22566 * sc, top: 456, width: 9204 * sc, height: 76, borderRadius: 12, border: `4px solid ${C.red}`, boxShadow: `0 0 30px ${C.red}`, opacity: gap}} />
-      <div style={{position: 'absolute', left: X + 22566 * sc, top: 392, width: 9204 * sc, textAlign: 'center', fontSize: 42, fontWeight: 900, color: C.red, opacity: gap}}>+9.204</div>
-
-      {label('Avans borcu − garanti kesintisi', 770, C.text, cIn)}
-      <div style={{position: 'absolute', left: avansX, top: 762, width: 9204 * sc * cIn, height: 64, borderRadius: 12, backgroundColor: C.red, opacity: cIn}} />
-      <div
-        style={{
-          position: 'absolute',
-          left: X + 9204 * sc * cIn,
-          top: 762 + cut * 220,
-          width: 1141 * sc,
-          height: 64,
-          borderRadius: 10,
-          backgroundColor: C.green,
-          rotate: `${cut * 18}deg`,
-          opacity: cIn * (1 - cut),
-        }}
-      />
-      <div style={{position: 'absolute', left: X + 10345 * sc + 30, top: 768, fontSize: 40, fontWeight: 900, opacity: cIn * (1 - slide)}}>
-        10.345 <span style={{color: C.green}}>− 1.141</span>
-      </div>
-      <div style={{position: 'absolute', left: avansX, top: 842, width: 9204 * sc, textAlign: 'center', fontSize: 42, fontWeight: 900, color: C.red, opacity: ip(frame, [s2 + 50, s2 + 64], [0, 1])}}>9.204</div>
-      <div style={{position: 'absolute', left: 560, top: 905, display: 'flex', alignItems: 'center', gap: 20, scale: `${ok}`, opacity: Math.min(1, ok * 2)}}>
-        <div style={{width: 92, height: 92, borderRadius: 46, backgroundColor: C.green, color: C.bg, fontSize: 64, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>✓</div>
-        <div style={{fontSize: 40, fontWeight: 800, color: C.green, lineHeight: 1.1}}>
-          9.204 = 9.204 · fark birebir kapanıyor
+      <AbsoluteFill style={{translate: `0px ${-lift * 210}px`}}>
+        {card('1 · Tahsilata göre', C.steel, -1)}
+        {card('2 · Hakedişe göre', C.gold, 1)}
+        <div style={{position: 'absolute', left: 960 - 330, top: 285, width: 660, height: 220, borderRadius: 30, border: `4px solid ${C.gold}`, backgroundColor: C.bg, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', scale: `${merged * (1 - 0.25 * lift)}`, boxShadow: `0 0 ${70 * merged}px rgba(201,168,106,0.6)`}}>
+          <div style={{fontSize: 32, fontWeight: 800, color: C.gold, letterSpacing: 4}}>NET TAHSİLAT · İKİ YOLDA DA</div>
+          <div style={{fontSize: 120, fontWeight: 900, color: C.gold, lineHeight: 1.05}}>5.640</div>
         </div>
+        <div style={{position: 'absolute', left: 960 - 400, top: 395 - 400, width: 800, height: 800, borderRadius: 400, border: `3px solid ${C.gold}`, scale: `${0.3 + burst}`, opacity: (1 - burst) * (frame > s0 + 30 ? 1 : 0)}} />
+      </AbsoluteFill>
+
+      <Kicker text="Sağlama" start={s1} style={{position: 'absolute', left: 290, top: 345}} />
+      <Fade from={s1} style={{left: 290, top: 395, fontSize: 30, fontWeight: 600, color: C.muted}}>
+        İki yol arasındaki fark
+      </Fade>
+      {row(445, s1 + 6, ['Yapılan tahsilat', 31770, C.steel], ['Yapılan KC (hakediş)', 22566, C.gold], 'Fark')}
+      <Fade from={s2} style={{left: 290, top: 625, fontSize: 30, fontWeight: 600, color: C.muted}}>
+        Avans ve garanti kesintisi
+      </Fade>
+      {row(675, s2 + 6, ['Avans borcu', 10345, C.red], ['Garanti kesintisi', 1141, C.green], 'Sonuç')}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 880, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24, scale: `${ok}`, opacity: Math.min(1, ok * 2)}}>
+        <div style={{width: 84, height: 84, borderRadius: 42, backgroundColor: C.green, color: C.bg, fontSize: 56, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>✓</div>
+        <div style={{fontSize: 48, fontWeight: 900, color: C.green}}>Sağlama doğru: 9.204 = 9.204</div>
+      </div>
+    </Stage>
+  );
+};
+
+/** Genel bakış: iki hesap ve kâr tek sayfada (şablon görünümü). */
+export const Summary: React.FC<{c: Cues; yol1: Row[]; yol2: Row[]}> = ({c, yol1, yol2}) => {
+  const frame = useCurrentFrame();
+  const at = (i: number) => 8 + i * 4;
+  const rowEl = (r: Row, i: number, base: number, isNet: boolean) => {
+    const p = ip(frame, [at(base + i), at(base + i) + 12], [0, 1]);
+    const color = r.op === '−' ? C.red : r.op === '+' ? C.green : C.text;
+    return (
+      <div
+        key={i}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          height: isNet ? 58 : 42,
+          marginTop: isNet ? 'auto' : 0,
+          padding: isNet ? '0 18px' : '0 4px',
+          borderRadius: 12,
+          backgroundColor: isNet ? C.bg : 'transparent',
+          border: isNet ? `2px solid ${C.gold}` : 'none',
+          borderTop: r.op === '=' && !isNet ? `2px solid rgba(200,194,186,0.5)` : isNet ? `2px solid ${C.gold}` : 'none',
+          opacity: p,
+          translate: `${(1 - p) * -30}px 0px`,
+        }}
+      >
+        <span style={{width: 34, fontSize: 28, fontWeight: 900, color: r.op === '=' ? C.gold : color}}>{r.op}</span>
+        <span style={{flex: 1, fontSize: 27, fontWeight: isNet || r.op === '=' ? 800 : 500, color: isNet ? C.gold : C.text}}>{r.label}</span>
+        <span style={{fontSize: isNet ? 34 : 29, fontWeight: 800, color: isNet ? C.gold : color, fontVariantNumeric: 'tabular-nums'}}>{n0(r.value)}</span>
+      </div>
+    );
+  };
+  const panel = (title: string, rows: Row[], left: number, base: number) => (
+    <div style={{position: 'absolute', left, top: 170, width: 820, height: 500, borderRadius: 22, padding: '22px 30px', boxSizing: 'border-box', backgroundColor: 'rgba(42,38,39,0.75)', border: '2px solid rgba(201,168,106,0.25)', display: 'flex', flexDirection: 'column', opacity: ip(frame, [base * 4, base * 4 + 14], [0, 1])}}>
+      <div style={{fontSize: 34, fontWeight: 900, marginBottom: 10}}>{title}</div>
+      {rows.map((r, i) => rowEl(r, i, base, i === rows.length - 1))}
+    </div>
+  );
+  const tiles: {label: string; value: number; op: string; kind: 'base' | 'minus' | 'plus' | 'result'}[] = [
+    {label: 'Net tahsilat', value: 5640, op: '', kind: 'base'},
+    {label: 'Kalan işçilik', value: 2800, op: '−', kind: 'minus'},
+    {label: 'Kalan borç', value: 1500, op: '−', kind: 'minus'},
+    {label: 'Kalan gelir', value: 1340, op: '=', kind: 'base'},
+    {label: 'E-mor bakiye', value: 7600, op: '+', kind: 'plus'},
+    {label: 'Amortisman', value: 860, op: '+', kind: 'plus'},
+    {label: 'KÂR · %32', value: 9800, op: '=', kind: 'result'},
+  ];
+  const tStart = 60;
+  return (
+    <Stage zoom={[1, 1.015]}>
+      <Atmosphere intensity={0.35} />
+      <Voice scene="ozet" starts={c.starts} />
+      <Img src={staticFile('logo-aslan.png')} style={{position: 'absolute', right: 80, top: 46, height: 86}} />
+      <div style={{position: 'absolute', left: 120, top: 52, opacity: ip(frame, [0, 14], [0, 1])}}>
+        <div style={{fontSize: 52, fontWeight: 900}}>110 Severstal Bütçe Özeti</div>
+        <div style={{fontSize: 26, fontWeight: 600, color: C.muted, marginTop: 2}}>Tutarlar milyon ruble (M)</div>
+      </div>
+      {panel('1 · Tahsilata göre', yol1, 120, 0)}
+      {panel('2 · Hakedişe (KC) göre', yol2, 980, 3)}
+      <div style={{position: 'absolute', left: 120, top: 700, fontSize: 30, fontWeight: 900, opacity: ip(frame, [tStart - 10, tStart], [0, 1])}}>Net tahsilattan kâra</div>
+      <div style={{position: 'absolute', left: 120, top: 752, width: 1680, display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+        {tiles.map((t, i) => {
+          const p = ip(frame, [tStart + i * 5, tStart + i * 5 + 12], [0, 1]);
+          const isRes = t.kind === 'result';
+          const color = t.kind === 'minus' ? C.red : t.kind === 'plus' ? C.green : isRes ? C.bg : C.text;
+          return (
+            <React.Fragment key={i}>
+              {t.op ? <div style={{fontSize: 40, fontWeight: 900, color: C.gold, opacity: p}}>{t.op}</div> : null}
+              <div
+                style={{
+                  width: isRes ? 290 : 186,
+                  height: 128,
+                  borderRadius: 16,
+                  padding: '14px 18px',
+                  boxSizing: 'border-box',
+                  backgroundColor: isRes ? C.gold : t.kind === 'base' ? 'rgba(143,163,176,0.18)' : 'rgba(42,38,39,0.85)',
+                  border: isRes ? 'none' : '2px solid rgba(201,168,106,0.25)',
+                  boxShadow: isRes ? `0 0 40px rgba(201,168,106,0.5)` : 'none',
+                  opacity: p,
+                  translate: `0px ${(1 - p) * 30}px`,
+                }}
+              >
+                <div style={{fontSize: 22, fontWeight: 700, color: isRes ? C.bg : C.muted, whiteSpace: 'nowrap'}}>{t.label}</div>
+                <div style={{fontSize: isRes ? 52 : 46, fontWeight: 900, color, marginTop: 8, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums'}}>
+                  {n0(t.value)}
+                  {isRes ? ' M' : ''}
+                </div>
+              </div>
+            </React.Fragment>
+          );
+        })}
+      </div>
+      <div style={{position: 'absolute', left: 120, right: 120, top: 905, display: 'grid', gridTemplateColumns: '1fr 1fr', rowGap: 10, fontSize: 25, fontWeight: 600, color: C.muted, opacity: ip(frame, [tStart + 40, tStart + 54], [0, 1])}}>
+        <span>Kalan işçilik: 2.000.000 adam-saat × 1.400 ₽ = 2.800 M</span>
+        <span style={{textAlign: 'right'}}>
+          <b style={{color: C.green}}>Sağlama ✓</b> 31.770 − 22.566 = 10.345 − 1.141 = 9.204
+        </span>
+        <span>Amortisman: demirbaş ve ekipman malzemelerinin geri dönüşünden</span>
+        <span style={{textAlign: 'right'}}>Kâr / toplam işçilik: 9.800 ÷ 30.500 ≈ %32</span>
       </div>
     </Stage>
   );
