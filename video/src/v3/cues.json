@@ -1,0 +1,47 @@
+{
+  "intro": [
+    "Kâr hesabı.",
+    "İki farklı yoldan gidiyoruz, ama ikisi de aynı sonuca çıkıyor.",
+    "Tutarlar milyon ruble."
+  ],
+  "yol1": [
+    "Birinci yol: tahsilata göre.",
+    "Sözleşme bedeli kırk altı bin beş yüz.",
+    "Bugüne kadar otuz bir bin yedi yüz yetmiş tahsil edildi.",
+    "Geriye on dört bin yedi yüz otuz kalıyor.",
+    "Severstal'in malzeme kesintisi sekiz bin yedi yüz on,",
+    "Esta'nın malzeme harcaması üç yüz seksen,",
+    "ceza ve elektrik kesintileri on beş.",
+    "Net tahsilat: beş bin altı yüz yirmi beş."
+  ],
+  "yol2": [
+    "İkinci yol: hakedişe göre.",
+    "Yine kırk altı bin beş yüzlük sözleşmeden başlıyoruz.",
+    "Yapılan hakediş yirmi iki bin beş yüz altmış altı.",
+    "Kalan hakediş yirmi üç bin dokuz yüz otuz dört.",
+    "Aynı malzeme kesintisi, sekiz bin yedi yüz on,",
+    "malzeme harcaması üç yüz seksen,",
+    "avans borcu on bin üç yüz kırk beş,",
+    "ceza ve elektrik kesintileri on beş.",
+    "Hakedişten gelen bin yüz kırk bir ise ekleniyor.",
+    "Net tahsilat yine beş bin altı yüz yirmi beş."
+  ],
+  "birlesme": [
+    "İki yol aynı noktada buluşuyor.",
+    "Peki neden? Tahsilat, hakedişten dokuz bin iki yüz dört fazla.",
+    "Bu fark, avans borcundan hakediş gelirinin düşülmesiyle birebir kapanıyor."
+  ],
+  "ortak": [
+    "Şimdi ortak kısım. Net tahsilat beş bin altı yüz yirmi beş.",
+    "Kalan işçilik bütçesi iki bin sekiz yüz düşüyor: iki milyon adam saat, saati bin dört yüz ruble.",
+    "Kalan borç bin beş yüz de düşülünce,",
+    "kalan gelir bin üç yüz yirmi beş.",
+    "Üstüne bakiye yedi bin üç yüz,",
+    "ve amortisman yedi yüz altmış ekleniyor.",
+    "Kâr: dokuz bin üç yüz seksen beş milyon."
+  ],
+  "kar": [
+    "Bu, otuz bin beş yüzlük toplam işçiliğin yaklaşık yüzde otuz biri.",
+    "İki yol, aynı sonuç."
+  ]
+}

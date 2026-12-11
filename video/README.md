@@ -78,3 +78,8 @@ kompozisyon var (`AnimasyonluVideo`, `npm run render:v2`): logo parlaması,
 (`@remotion/paths`), düşen ekipman blokları, el çizimi vurgular
 (`@remotion/rough-notation`), gürültüyle hareket eden altın parçacıklar
 (`@remotion/noise`) ve sahne geçişlerinde altın ışık bandı.
+
+## Kâr hesabı videosu (seslendirmeli, `src/v3`)
+- Seslendirme metni: `src/v3/cues.json` (her satır bir animasyon adımını tetikler).
+- Ses üretimi (Piper, Türkçe `tr_TR-dfki-medium`, model `/opt/piper-voices` altında): `pip install piper-tts && npm run seslendir` → `public/ses/*.wav` + `src/v3/timing.json`.
+- Render: `npm run render:kar` (`--browser-executable` ile yerel Chromium verilebilir).

@@ -9,7 +9,9 @@
     "render:test": "remotion render TestKlip out/test-klip.mp4",
     "still": "remotion still TestKlip out/kare.png --frame=90",
     "typecheck": "tsc --noEmit",
-    "render:v2": "remotion render AnimasyonluVideo out/animasyonlu.mp4"
+    "render:v2": "remotion render AnimasyonluVideo out/animasyonlu.mp4",
+    "seslendir": "python3 scripts/seslendir.py piper /opt/piper-voices/tr_TR-dfki-medium.onnx",
+    "render:kar": "remotion render KarHesabi out/kar-hesabi.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.541",
